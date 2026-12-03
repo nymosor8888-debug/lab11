@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="mn" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Зургийн цомог: tab, lightbox, like товч, аюулгүй хайлттай.">
+    <title>Лаб 11 - Зургийн цомог</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+
+    <a class="skip-link" href="#gallery">Агуулга руу очих</a>
+
+    <header class="site-header">
+        <div class="site-header__inner">
+            <div>
+                <h1 class="site-header__title">Зургийн цомог</h1>
+                <p class="site-header__subtitle">Лаб 11: DOM ба Event</p>
+            </div>
+            <button type="button" class="btn btn--theme" id="themeToggle" aria-pressed="false">
+                <span id="themeLabel">Цайвар горим</span>
+            </button>
+        </div>
+    </header>
+
+    <nav class="main-nav" aria-label="Үндсэн цэс">
+        <button class="main-nav__toggle" id="navToggle" type="button"
+                aria-expanded="false" aria-controls="navList"
+                aria-label="Цэс нээх/хаах">☰</button>
+        <ul class="main-nav__list" id="navList">
+            <li><a class="main-nav__link" href="#gallery">Цомог</a></li>
+            <li><a class="main-nav__link" href="#video">Видео</a></li>
+            <li><a class="main-nav__link" href="#map">Газрын зураг</a></li>
+            <li><a class="main-nav__link" href="#about">Тухай</a></li>
+        </ul>
+    </nav>
+
+    <main class="page">
+
+        <section id="gallery">
+            <h2 class="page__title">Зургийн цомог</h2>
+            <p class="page__lead">Зураг дээр дарж томруулна, ♡ товчоор таалагдсанд тэмдэглэнэ, "Эргүүлэх" товчоор нөгөө талыг нь харна. Бүгдийг гараар (Tab, сум, Enter, Esc) удирдаж болно.</p>
+
+            <div class="search">
+                <label class="search__label" for="q">Зургийн нэрээр хайх</label>
+                <input class="search__input" id="q" type="search" autocomplete="off" placeholder="Жишээ нь: Уул">
+                <p class="search__echo" id="echo" aria-live="polite"></p>
+            </div>
+
+            <div class="tabs" id="tabs" role="tablist" aria-label="Зургийн ангилал">
+                <button class="tabs__tab" role="tab" type="button" id="tab-all"    data-tab="all"    aria-controls="panel" aria-selected="true">Бүгд</button>
+                <button class="tabs__tab" role="tab" type="button" id="tab-nature" data-tab="nature" aria-controls="panel" aria-selected="false" tabindex="-1">Байгаль</button>
+                <button class="tabs__tab" role="tab" type="button" id="tab-city"   data-tab="city"   aria-controls="panel" aria-selected="false" tabindex="-1">Хот</button>
+                <button class="tabs__tab" role="tab" type="button" id="tab-sky"    data-tab="sky"    aria-controls="panel" aria-selected="false" tabindex="-1">Тэнгэр</button>
+            </div>
+
+            <div id="panel" role="tabpanel" aria-label="Зургууд" aria-labelledby="tab-all" tabindex="-1">
+                <p class="gallery__status" id="status" aria-live="polite"></p>
+                <div class="gallery" id="grid"></div>
+            </div>
+        </section>
+
+        <section id="video">
+            <h2 class="page__title">Видео</h2>
+            <video controls preload="metadata" width="960" height="540">
+                <source src="video/clip.webm" type="video/webm">
+                <source src="video/clip.mp4" type="video/mp4">
+                <track kind="subtitles" src="video/clip.mn.vtt"
+                       srclang="mn" label="Монгол" default>
+                Таны хөтөч video элемент дэмждэггүй байна.
+                <a href="video/clip.mp4">Видеог татаж авах</a>.
+            </video>
+        </section>
+
+        <section id="map">
+            <h2 class="page__title">Газрын зураг</h2>
+            <div class="map">
+                <iframe class="map__frame"
+                    title="Улаанбаатар хотын газрын зураг (OpenStreetMap)"
+                    src="https://www.openstreetmap.org/export/embed.html?bbox=106.85%2C47.88%2C106.98%2C47.95&amp;layer=mapnik"
+                    loading="lazy"
+                    sandbox="allow-scripts allow-same-origin"
+                    referrerpolicy="no-referrer"></iframe>
+            </div>
+        </section>
+
+        <section id="about">
+            <h2 class="page__title">Тухай</h2>
+            <div class="about">
+                <svg class="about__icon" viewBox="0 0 64 64" role="img" aria-labelledby="camTitle camDesc">
+                    <title id="camTitle">Фотоаппаратын дүрс</title>
+                    <desc id="camDesc">Зургийн цомгийг төлөөлөх энгийн камерын дүрс</desc>
+                    <rect x="6" y="18" width="52" height="34" rx="6" fill="currentColor" opacity="0.25"/>
+                    <path d="M22 18l4-8h12l4 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+                    <circle cx="32" cy="35" r="11" fill="none" stroke="currentColor" stroke-width="3"/>
+                    <circle cx="32" cy="35" r="4" fill="currentColor"/>
+                </svg>
+                <p>Энэ хуудас нь Лаб 4, 5-ын Grid болон responsive загварыг үргэлжлүүлж, CSS3 animation, 3D flip card, dark mode, multimedia-г хүртээмжтэй байдлаар хэрэгжүүлсэн.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 Зургийн цомог портал</p>
+    </footer>
+
+</div>
+
+<!-- Lightbox: #app-ийн ГАДНА (арын хуудас inert болох үед ажиллахын тулд) -->
+<dialog class="lightbox" id="lightbox" aria-modal="true" aria-labelledby="lbCaption">
+    <button type="button" class="lightbox__btn lightbox__close" id="lbClose" aria-label="Хаах">✕</button>
+    <button type="button" class="lightbox__btn" id="lbPrev" aria-label="Өмнөх зураг">‹</button>
+    <figure class="lightbox__figure">
+        <img id="lbImg" src="" alt="">
+        <figcaption id="lbCaption"></figcaption>
+    </figure>
+    <button type="button" class="lightbox__btn" id="lbNext" aria-label="Дараагийн зураг">›</button>
+</dialog>
+    <script src="script.js"></script>
+    <script src="js/counter.js"></script>
+    <script src="js/tabs.js"></script>
+    <script src="js/lightbox.js"></script>
+    <script src="js/echo.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
