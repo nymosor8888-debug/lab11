@@ -29,6 +29,7 @@ assert.strictEqual(wrapIndex(4, 4), 0);
 assert.strictEqual(wrapIndex(-1, 4), 3);
 assert.strictEqual(wrapIndex(2, 4), 2);
 assert.strictEqual(wrapIndex(5, 0), 0);
+assert.strictEqual(wrapIndex(-5, 4), 3);
 
 // tabIndexFromKey
 assert.strictEqual(tabIndexFromKey("ArrowRight", 3, 4), 0);
@@ -48,6 +49,7 @@ assert.strictEqual(filterByTab(items, "zzz").length, 0);
 assert.strictEqual(stepIndex(5, 1, 6), 0);
 assert.strictEqual(stepIndex(0, -1, 6), 5);
 assert.strictEqual(stepIndex(2, 1, 6), 3);
+assert.strictEqual(stepIndex(0, 1, 0), 0);               // хоосон жагсаалт
 assert.strictEqual(captionText({ title: "Уул" }, 0, 6), "1 / 6 — Уул");
 
 // escapeHtml
@@ -58,6 +60,8 @@ assert.strictEqual(
 assert.strictEqual(escapeHtml("a & b"), "a &amp; b");
 assert.strictEqual(escapeHtml("it's"), "it&#39;s");
 assert.strictEqual(escapeHtml(42), "42");
+assert.strictEqual(escapeHtml("`x`"), "&#96;x&#96;");
+assert.ok(!/[<>]/.test(escapeHtml("<script>alert(1)</script>")));  // < > үлдэхгүй
 
 // debounce
 let calls = 0;

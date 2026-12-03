@@ -7,13 +7,13 @@
         createLightbox, escapeHtml, initEcho
     } = window.Lab11;
 
-    // Лаб 6-ын 5 зураг. category нь tab-д ашиглагдана.
+    // Лаб 6-ын 5 зураг. category нь tab-д ашиглагдана (nature / city / sky).
     const photos = [
-        { id: "p1", title: "Зураг 1", category: "nature", src: "images/1.jpg", alt: "Зураг 1", text: "Тайлбар 1.", likes: 3 },
-        { id: "p2", title: "Зураг 2", category: "nature", src: "images/2.jpg", alt: "Зураг 2", text: "Тайлбар 2.", likes: 5 },
-        { id: "p3", title: "Зураг 3", category: "nature", src: "images/3.jpg", alt: "Зураг 3", text: "Тайлбар 3.", likes: 2 },
-        { id: "p4", title: "Зураг 4", category: "city",   src: "images/4.jpg", alt: "Зураг 4", text: "Тайлбар 4.", likes: 7 },
-        { id: "p5", title: "Зураг 5", category: "nature", src: "images/5.jpg", alt: "Зураг 5", text: "Тайлбар 5.", likes: 1 }
+        { id: "p1", title: "Хонгорын элс",      category: "nature", src: "images/1.jpg", alt: "Хонгорын гол дээр усалж буй тэмээнүүд, ард нь алтан элсэн манхан",            text: "Сэврэй сумын Хонгорын голын эрэг дээрх тэмээний сүрэг.", likes: 3 },
+        { id: "p2", title: "Хөвсгөл нуур",      category: "nature", src: "images/2.jpg", alt: "Хөвсгөл нуурын эрэг, усан онгоцны зогсоол, ногоон тал дахь жуулчны бааз", text: "Хөвсгөл нуурын эрэг, усан онгоцны зогсоол ба жуулчны бааз.", likes: 5 },
+        { id: "p3", title: "Нуур дээрх солонго", category: "sky",    src: "images/3.jpg", alt: "Нуурын дээгүүр хоёр давхар солонго татсан үүлэрхэг тэнгэр",                 text: "Орой нарны туяанд нуурын дээгүүр татсан солонго.", likes: 2 },
+        { id: "p4", title: "Чингис хаан",       category: "city",   src: "images/4.jpg", alt: "Чингис хааны сууж буй хүрэл хөшөө",                                         text: "Улаанбаатар хот дахь Чингис хааны хөшөө.", likes: 7 },
+        { id: "p5", title: "Мөстэй уулс",       category: "sky",    src: "images/5.jpg", alt: "Цастай, мөсөн голтой уулс ба цэнхэр тэнгэрийн цагаан үүл",                  text: "Алтайн нурууны мөсөн гол ба өндөр уулс.", likes: 1 }
     ];
 
     // Зураг бүрт тусдаа closure counter
@@ -68,18 +68,20 @@
                                  width="800" height="600" loading="lazy">
                         </button>
                         <button type="button" class="btn btn--like" data-like="${id}"
-                                aria-pressed="${liked}" aria-label="Таалагдсан: ${title}">
+                                aria-pressed="${liked}">
                             <span aria-hidden="true">${liked ? "♥" : "♡"}</span>
+                            <span class="sr-only">Таалагдсан:</span>
                             <span>${counters.get(p.id).get()}</span>
+                            <span class="sr-only">${title}</span>
                         </button>
                         <button type="button" class="btn btn--flip" data-flip="${id}"
-                                aria-label="${title} зургийг эргүүлэх">Эргүүлэх</button>
+                                aria-label="Эргүүлэх: ${title}">Эргүүлэх</button>
                     </div>
                     <div class="flip-card__face flip-card__face--back">
                         <h3>${title}</h3>
                         <p class="flip-card__text">${escapeHtml(p.text)}</p>
                         <button type="button" class="btn btn--flip" data-flip="${id}"
-                                aria-label="${title} зураг руу буцах">Буцах</button>
+                                aria-label="Буцах: ${title}">Буцах</button>
                     </div>
                 </div>
             </article>`;

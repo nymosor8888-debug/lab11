@@ -7,6 +7,9 @@
     <title>Лаб 11 - Зургийн цомог</title>
 
     <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -65,7 +68,14 @@
 
         <section id="video">
             <h2 class="page__title">Видео</h2>
-            <p>Энэ лабораторийн хувилбарт видео файл хавсаргаагүй байна.</p>
+            <video controls preload="metadata" width="960" height="540">
+                <source src="video/clip.webm" type="video/webm">
+                <source src="video/clip.mp4" type="video/mp4">
+                <track kind="subtitles" src="video/clip.mn.vtt"
+                       srclang="mn" label="Монгол" default>
+                Таны хөтөч video элемент дэмждэггүй байна.
+                <a href="video/clip.mp4">Видеог татаж авах</a>.
+            </video>
         </section>
 
         <section id="map">
@@ -108,7 +118,7 @@
     <button type="button" class="lightbox__btn lightbox__close" id="lbClose" aria-label="Хаах">✕</button>
     <button type="button" class="lightbox__btn" id="lbPrev" aria-label="Өмнөх зураг">‹</button>
     <figure class="lightbox__figure">
-        <img id="lbImg" src="" alt="">
+        <img id="lbImg" alt="">
         <figcaption id="lbCaption"></figcaption>
     </figure>
     <button type="button" class="lightbox__btn" id="lbNext" aria-label="Дараагийн зураг">›</button>
